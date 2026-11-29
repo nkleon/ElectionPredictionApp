@@ -39,9 +39,7 @@ private fun PreviewProfileScreen() {
     )
     ElectionPredictionAppTheme {
         ProfileScreen(
-            sampleUser,
-            onBackClick = { },
-            onChangePasswordClick = { }
+            sampleUser, { }, { }, { }
         )
     }
 }
@@ -50,6 +48,7 @@ private fun PreviewProfileScreen() {
 fun ProfileScreen(
     user: User,
     onBackClick: () -> Unit,
+    onEditProfileClick: () -> Unit,
     onChangePasswordClick: () -> Unit
 ) {
     Scaffold(
@@ -68,7 +67,11 @@ fun ProfileScreen(
                 ProfileItem(label = "Email", value = user.email)
             }
 
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Button(onClick = onEditProfileClick) {
+                    Text("Edit profile")
+                }
+
                 Button(onClick = onChangePasswordClick) {
                     Text("Change Password")
                 }

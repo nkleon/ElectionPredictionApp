@@ -56,19 +56,12 @@ private fun PreviewHomeScreen() {
 
 @Composable
 fun HomeScreen(
-    userFirstName: String,
-    userAccountRole: String,
-    onUserProfile: () -> Unit,
-    onAboutApp: () -> Unit,
-    onLogout: () -> Unit,
-    onUsers: (() -> Unit) = {},
-    onPositions: (() -> Unit) = {},
-    onSurveys: (() -> Unit) = {},
-    onViewOwnCandidacy: (() -> Unit) = {},
-    onPredictions: (() -> Unit) = {},
+    userFirstName: String, userAccountRole: String, onUserProfile: () -> Unit,
+    onAboutApp: () -> Unit, onLogout: () -> Unit, onUsers: (() -> Unit) = {},
+    onPositions: (() -> Unit) = {}, onSurveys: (() -> Unit) = {},
+    onViewOwnCandidacy: (() -> Unit) = {}, onPredictions: (() -> Unit) = {},
     openSurveys: List<SurveyDisplayItem> = emptyList(),
-    onSelectOpenSurvey: (SurveyDisplayItem) -> Unit = {},
-    onViewAllCandidacies: () -> Unit = {}
+    onSelectOpenSurvey: (SurveyDisplayItem) -> Unit = {}, onViewAllCandidacies: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -256,7 +249,7 @@ private fun SupporterHomeScreenBody(
         )
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Text("Candidate profiles", style = MaterialTheme.typography.titleMedium)
+            Text("Candidate profiles & manifestos", style = MaterialTheme.typography.titleMedium)
         }
     }
 }

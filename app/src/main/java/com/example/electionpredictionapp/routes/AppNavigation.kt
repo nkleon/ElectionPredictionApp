@@ -142,7 +142,27 @@ fun AppNavigation(mainActivity: MainActivity) {
                 ProfileScreen(
                     it,
                     { navController.popBackStack() },
-                    { navController.navigate(AppRoutes.CHANGE_PASSWORD) })
+                    { navController.navigate(AppRoutes.EDIT_USER_PROFILE) },
+                    { navController.navigate(AppRoutes.CHANGE_PASSWORD) }
+                )
+            }
+        }
+
+        composable(AppRoutes.EDIT_USER_PROFILE) {
+            loggedInUser?.let {
+                EditProfileScreen(
+                    it,
+                    { navController.popBackStack() },
+                    { firstName, lastName, dateOfBirth, gender ->
+                        coroutineScope.launch {
+                            UserRepository.updateUser(
+                                it.id, firstName, lastName, dateOfBirth, gender
+                            )
+                            loggedInUser = uid?.let { UserRepository.getUser(it) }
+                        }
+                        navController.popBackStack()
+                    }
+                )
             }
         }
 

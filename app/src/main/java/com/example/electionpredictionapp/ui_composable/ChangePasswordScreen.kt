@@ -78,10 +78,8 @@ fun ChangePasswordScreen(
 
             Button(
                 onClick = { onChange(currentPassword, newPassword, confirmNewPassword) },
-                enabled = currentPassword.isNotBlank() &&
-                        newPassword.isNotBlank() &&
-                        confirmNewPassword.isNotBlank() &&
-                        newPassword == confirmNewPassword,
+                enabled = currentPassword.isNotBlank() && newPassword.isNotBlank() &&
+                        confirmNewPassword.isNotBlank() && newPassword == confirmNewPassword,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
                 Text("Update password")

@@ -28,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +76,6 @@ fun FillSurveyScreen(
         "Strongly approve", "Somewhat approve", "Somewhat disapprove",
         "Strongly disapprove", "Not sure"
     )
-    // val nonCandidateOptions = listOf("Other", "I'm not sure", "No one")
 
     var interestLevel by remember { mutableStateOf<String?>(null) }
     var pastParticipation by remember { mutableStateOf<String?>(null) }
@@ -85,11 +83,6 @@ fun FillSurveyScreen(
     var leadershipApproval by remember { mutableStateOf<String?>(null) }
     val preferredCandidates = remember { mutableStateMapOf<String, String>() }
 
-    val positionsWithCandidates = remember(positions, candidacies) {
-        positions.filter { position ->
-            candidacies.any { it.positionName == position.name }
-        }
-    }
     val isFormValid = interestLevel != null && pastParticipation != null && willParticipate != null &&
             leadershipApproval != null && positions.isNotEmpty() && positions.all { position ->
                 preferredCandidates[position.name] != null
@@ -147,7 +140,7 @@ fun FillSurveyScreen(
                         val realCandidates = candidacies
                             .filter { it.positionName == position.name }
                             .map { "${it.firstName} ${it.lastName}".trim() }
-                        realCandidates// + nonCandidateOptions
+                        realCandidates
                     }
                     RadioQuestionSection(
                         question = "Who is your preferred candidate for ${position.name}?",

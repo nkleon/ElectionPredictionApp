@@ -59,9 +59,7 @@ fun AboutScreen(onBack: () -> Unit) {
         }
     ) { innerPadding ->
         Column(
-            Modifier.fillMaxSize()
-                .padding(innerPadding)
-                .padding(vertical = 20.dp)
+            Modifier.fillMaxSize().padding(innerPadding).padding(vertical = 20.dp)
         ) {
             Column(
                 Modifier.fillMaxSize().padding(24.dp),

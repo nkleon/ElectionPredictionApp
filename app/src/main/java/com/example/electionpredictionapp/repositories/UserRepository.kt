@@ -17,4 +17,18 @@ object UserRepository {
             .get().await()
         return snapshot.toObjects(User::class.java)
     }
+
+    suspend fun updateUser(userId: String, firstName: String, lastName: String, dateOfBirth: String, gender: String) {
+        val updates = mapOf(
+            "firstName" to firstName,
+            "lastName" to lastName,
+            "dateOfBirth" to dateOfBirth,
+            "gender" to gender
+        )
+        FirebaseInstances.firestoreInst
+            .collection("users")
+            .document(userId)
+            .update(updates)
+            .await()
+    }
 }
